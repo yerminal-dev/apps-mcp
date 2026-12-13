@@ -67,17 +67,20 @@ export function errorText(err: unknown, name?: string): string {
   }
 }
 
-const LIST_DESCRIPTION =
-  "List the apps in the Yerminal desktop app's app panel (dock): name, kind (builtin, custom = executable, web) and id. Requires Yerminal to be running.";
+const LIST_DESCRIPTION = [
+  "List the apps in Yerminal's app panel (dock): name, kind (builtin, custom = executable, web) and id.",
+  "Yerminal is a separate desktop workspace app, not Windows Terminal. This tool reads only Yerminal's panel; it does not read or change Windows Terminal.",
+  "Requires Yerminal to be running.",
+].join(" ");
 
 const ADD_DESCRIPTION = [
-  "Add an app to the Yerminal desktop app's app panel (dock).",
-  "The user must approve every add in a window that Yerminal opens; the call waits up to about 60 seconds for that answer. Tell the user to look for the Yerminal approval window.",
+  "Add an app to Yerminal's app panel (dock). Yerminal is a separate desktop workspace app, not Windows Terminal: this tool manages only Yerminal's panel.",
+  "Adding requires the user's click: every add must be approved in a window that Yerminal opens, and the call waits up to about 60 seconds for that answer. Tell the user to look for the Yerminal approval window.",
   "Nothing is launched or installed: approval only saves a panel entry.",
   'kind "exe": target must be the absolute path of an existing local .exe file (Windows only for now). Find the real path first with your own shell tools (for example `where`, the registry App Paths, or the target of a Start Menu shortcut) instead of guessing.',
   'kind "web": target is an http or https URL; args are not allowed.',
   "Call list_apps first to avoid duplicates.",
-  "This tool is the only allowed way to add an app: never write Yerminal's app list or settings files yourself, not even when this tool fails or times out.",
+  "This tool is the only allowed way to add an app. Never edit Yerminal's or Windows Terminal's settings files to add an app, not even when this tool fails or times out.",
 ].join(" ");
 
 export interface ServerOptions {
