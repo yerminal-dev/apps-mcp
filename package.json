@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "MCP server that lets an AI list and add apps to the Yerminal app panel, with approval in Yerminal.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yerminal-dev/apps-mcp.git"
+  },
+  "homepage": "https://github.com/yerminal-dev/apps-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/yerminal-dev/apps-mcp/issues"
+  },
   "type": "module",
   "bin": {
     "yerminal-apps-mcp": "dist/index.js"
