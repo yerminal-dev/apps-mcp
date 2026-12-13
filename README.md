@@ -16,10 +16,10 @@ it, and nothing is ever launched.
 
 ## Install
 
-Claude Code:
+Claude Code (user scope, so the tools are available in every folder):
 
 ```sh
-claude mcp add yerminal-apps -- npx -y @yerminal/apps-mcp
+claude mcp add -s user yerminal-apps -- npx -y @yerminal/apps-mcp
 ```
 
 Codex:
