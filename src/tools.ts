@@ -17,6 +17,10 @@ import { PACKAGE_NAME, SERVER_NAME, VERSION } from "./version.js";
 
 export const NOT_RUNNING_TEXT = "Yerminal is not running. Open Yerminal and try again.";
 
+/** Added to every add_app failure: the approval window is the only way an app may be added. */
+export const NO_WORKAROUND_TEXT =
+  "Do not add the app any other way (never edit Yerminal's files or settings); tell the user it was not added.";
+
 export function formatApps(apps: AppInfo[]): string {
   if (apps.length === 0) return "Yerminal's app panel is empty.";
   const lines = apps.map((a) => `- ${a.name} (kind: ${a.kind}, id: ${a.id})`);
@@ -73,6 +77,7 @@ const ADD_DESCRIPTION = [
   'kind "exe": target must be the absolute path of an existing local .exe file (Windows only for now). Find the real path first with your own shell tools (for example `where`, the registry App Paths, or the target of a Start Menu shortcut) instead of guessing.',
   'kind "web": target is an http or https URL; args are not allowed.',
   "Call list_apps first to avoid duplicates.",
+  "This tool is the only allowed way to add an app: never write Yerminal's app list or settings files yourself, not even when this tool fails or times out.",
 ].join(" ");
 
 export interface ServerOptions {
@@ -134,7 +139,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
         const app = await addApp({ kind, name, target, args }, callOptions());
         return { content: [{ type: "text", text: `Added ${app?.name || name} to Yerminal.` }] };
       } catch (err) {
-        return { content: [{ type: "text", text: errorText(err, name) }], isError: true };
+        return { content: [{ type: "text", text: `${errorText(err, name)} ${NO_WORKAROUND_TEXT}` }], isError: true };
       }
     },
   );

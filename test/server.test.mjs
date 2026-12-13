@@ -58,6 +58,7 @@ test("stdio server lists both tools", async () => {
     const add = list.result.tools.find((t) => t.name === "add_app");
     assert.match(add.description, /approve/);
     assert.match(add.description, /Nothing is launched/);
+    assert.match(add.description, /only allowed way to add an app/);
     assert.deepEqual(add.inputSchema.properties.kind.enum, ["exe", "web"]);
   } finally {
     child.kill();
@@ -95,7 +96,8 @@ test("stdio server with no reachable bridge returns the not-running text", async
     send({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "add_app", arguments: { kind: "web", name: "X", target: "https://x.example" } } });
     const r = await waitFor(2);
     assert.equal(r.result.isError, true);
-    assert.equal(r.result.content[0].text, "Yerminal is not running. Open Yerminal and try again.");
+    assert.match(r.result.content[0].text, /^Yerminal is not running. Open Yerminal and try again. /);
+    assert.match(r.result.content[0].text, /Do not add the app any other way/);
   } finally {
     child.kill();
   }
